@@ -4,7 +4,9 @@
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
 [![Node](https://img.shields.io/badge/Node-18%2B-green.svg)](https://nodejs.org/)
 
-通过大模型解析代码仓库，自动生成接口调用链路图，支持基于链路图的智能问答和接口 Wiki 文档生成。
+从接口或普通方法出发，沿条件分支和异步回调阅读源码。调用图由静态分析生成，大模型用于基于图的问答和接口 Wiki。
+
+[真实项目验收、同类工具对照与近期待办](TODO.md)
 
 ## 核心功能
 
