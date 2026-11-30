@@ -1,0 +1,76 @@
+# Environment variables（保留示例文件）
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+.venv/
+.pytest_cache/
+
+# Node.js
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database（*.db* 覆盖 .db / .db-journal / .db.bak-20260902 等全部变体）
+*.db*
+*.sqlite
+*.sqlite3
+
+# Java / Maven 构建产物（spoon-analyzer 的 fat jar 与 target 目录）
+*.jar
+*.class
+target/
+
+# Secrets & credentials
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets*.yml
+secrets*.yaml
+
+# Logs
+*.log
+logs/
+
+# Build outputs
+frontend/dist/
+dist/
+build/
+
+# AI/IDE generated plans
+.codebuddy/
+.trae/
+.claude/
+.cursor/
+
+# Repos storage（克隆仓库目录，位于 backend 之外以避免触发 --reload）
+repo_storage/
+backend/repos/
+
+# Misc scratch files
+*--*.sql
+Untitled-*.json
+*.diff

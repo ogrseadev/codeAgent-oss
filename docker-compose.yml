@@ -1,0 +1,82 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      additional_contexts:
+        spoon: ./spoon-analyzer
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - REPO_STORAGE_PATH=/repo_storage
+      - EMBED_PARSE_WORKER=false
+      - DATABASE_URL=sqlite:///./codeagent.db
+      - REDIS_URL=redis://redis:6379/0
+      - LLM_API_BASE=https://api.deepseek.com/v1
+      - LLM_API_KEY=${LLM_API_KEY:-sk-xxx}
+      - LLM_MODEL=deepseek-chat
+      # docker-compose 为本地开发编排。公网部署时请设置 DEBUG=false，
+      # 并通过环境变量注入自定义的 AUTH_SECRET（默认值已公开在仓库中）
+      - DEBUG=true
+      - AUTH_SECRET=${AUTH_SECRET:-change-me-in-production}
+      - CORS_ORIGINS=http://localhost:5173
+    volumes:
+      - ./backend:/app
+      - repo_data:/repo_storage
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      # Docker 内通过服务名访问后端；本地开发时默认 localhost:8000
+      - VITE_API_TARGET=http://backend:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  parse_worker:
+    build:
+      context: ./backend
+      additional_contexts:
+        spoon: ./spoon-analyzer
+      dockerfile: Dockerfile
+    command: python -m app.tasks.parse_task
+    environment:
+      - REPO_STORAGE_PATH=/repo_storage
+      - EMBED_PARSE_WORKER=false
+      - DATABASE_URL=sqlite:///./codeagent.db
+      - REDIS_URL=redis://redis:6379/0
+      - LLM_API_BASE=https://api.deepseek.com/v1
+      - LLM_API_KEY=${LLM_API_KEY:-sk-xxx}
+      - LLM_MODEL=deepseek-chat
+      - DEBUG=true
+      - AUTH_SECRET=${AUTH_SECRET:-change-me-in-production}
+    volumes:
+      - ./backend:/app
+      - repo_data:/repo_storage
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+  repo_data:

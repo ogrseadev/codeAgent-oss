@@ -1,0 +1,4 @@
+# git archive 导出（发布包）时排除以下文件
+# 说明：仅影响 scripts/export-release.sh 生成的发布包，不影响仓库内容与日常开发
+# 排除理由：IDE 生成的工程指导文件，含内部约定，不属于交付物
+CODEBUDDY.md export-ignore

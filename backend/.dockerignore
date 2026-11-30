@@ -1,0 +1,30 @@
+# 构建镜像时排除本地开发产物，避免污染镜像与泄露本地文件
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+venv/
+.venv/
+
+*.db
+*.db-journal
+*.sqlite3
+*.db.bak*
+codeagent.db*
+
+# 克隆下来的仓库（运行时数据，不应进镜像）
+repos/
+../repo_storage/
+
+logs/
+*.log
+
+.DS_Store
+.idea/
+.vscode/
